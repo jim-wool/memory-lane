@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Syntax check Python on save",
+      "description": "Run py_compile on any Python file the agent saves to catch syntax errors immediately.",
+      "trigger": "FileSave",
+      "matcher": "\\.py$",
+      "action": {
+        "type": "command",
+        "command": "memory_lane\\.venv\\Scripts\\python.exe -m py_compile"
+      },
+      "enabled": true
+    }
+  ]
+}
