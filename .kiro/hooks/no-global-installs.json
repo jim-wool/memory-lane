@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Block global pip installs",
+      "description": "Warn the agent if it tries to run pip install outside the virtual environment.",
+      "trigger": "PreToolUse",
+      "matcher": "execute_pwsh",
+      "action": {
+        "type": "agent",
+        "prompt": "If the command you are about to run contains 'pip install' but does NOT reference '.venv', stop and rewrite it to use 'memory_lane\\.venv\\Scripts\\pip.exe install' instead. Never install packages into the global Python environment."
+      },
+      "enabled": true
+    }
+  ]
+}
